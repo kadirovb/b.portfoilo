@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Shaxsiy Sayt</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #F5F2ED;
+            --ink: #1A1814;
+            --ink-muted: #6B6760;
+            --accent: #C8A96E;
+            --accent-light: #EDE4D4;
+            --line: rgba(26, 24, 20, 0.12);
+            --serif: 'DM Serif Display', Georgia, serif;
+            --sans: 'DM Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* CURSOR */
+        body {
+            cursor: none;
+        }
+
+        #cursor {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.35s cubic-bezier(.25, .46, .45, .94), width 0.3s, height 0.3s, opacity 0.3s;
+            opacity: 0.6;
+        }
+
+        a:hover~#cursor,
+        button:hover~#cursor {
+            transform: translate(-50%, -50%) scale(2.5);
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 60px;
+            background: var(--bg);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.4s;
+        }
+
+        nav.scrolled {
+            border-color: var(--line);
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 100px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 60px 80px 60px;
+            opacity: 0;
+            animation: fadeUp 1s 0.2s forwards;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--ink-muted);
+            max-width: 420px;
+            margin-bottom: 52px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--bg);
+            padding: 16px 36px;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: none;
+            transition: background 0.25s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s, gap 0.2s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--ink);
+            gap: 14px;
+        }
+
+        .btn-ghost span {
+            font-size: 1.1rem;
+        }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1.2s 0.5s forwards;
+        }
+
+        .hero-img-wrap {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 92%;
+            object-fit: cover;
+            object-position: top;
+            filter: grayscale(20%);
+        }
+
+        .hero-photo-placeholder {
+            width: 100%;
+            height: 92%;
+            background: linear-gradient(160deg, var(--accent-light) 0%, #D4C5A9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .hero-photo-placeholder .avatar-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .hero-photo-placeholder p {
+            color: var(--ink-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-stat-bar {
+            position: absolute;
+            bottom: 40px;
+            left: -40px;
+            background: var(--bg);
+            padding: 24px 32px;
+            display: flex;
+            gap: 36px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--serif);
+            font-size: 2rem;
+            color: var(--ink);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        /* SECTION SHARED */
+        section {
+            padding: 120px 60px;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3.5vw, 3.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        /* ABOUT */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            border-top: 1px solid var(--line);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--ink-muted);
+            margin-bottom: 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .skill-item {
+            padding: 20px 24px;
+            background: white;
+            transition: background 0.2s;
+        }
+
+        .skill-item:hover {
+            background: var(--accent-light);
+        }
+
+        .skill-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .skill-level {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* PROJECTS */
+        #projects {
+            border-top: 1px solid var(--line);
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 64px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .project-card {
+            background: white;
+            overflow: hidden;
+            cursor: none;
+            transition: transform 0.3s cubic-bezier(.25, .46, .45, .94);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards;
+        }
+
+        .project-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--ink);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .project-img::after {
+            opacity: 0.08;
+        }
+
+        .p1 .project-img {
+            background: linear-gradient(135deg, #E8DDD0, #C8A96E40);
+        }
+
+        .p2 .project-img {
+            background: linear-gradient(135deg, #D0E4E8, #6E9EC840);
+        }
+
+        .p3 .project-img {
+            background: linear-gradient(135deg, #E8D0D8, #C86E9E40);
+        }
+
+        .project-body {
+            padding: 28px;
+        }
+
+        .project-tag {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .project-desc {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            transition: gap 0.2s, color 0.2s;
+        }
+
+        .project-link:hover {
+            gap: 14px;
+            color: var(--accent);
+        }
+
+        /* CONTACT */
+        #contact {
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .contact-left h2 {
+            margin-bottom: 12px;
+        }
+
+        .contact-left p {
+            color: var(--ink-muted);
+            font-size: 1.02rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--ink);
+            padding: 18px 24px;
+            background: white;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .contact-link:hover {
+            background: var(--accent-light);
+            transform: translateX(6px);
+        }
+
+        .contact-link-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-link-text {
+            font-size: 0.88rem;
+        }
+
+        .contact-link-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 16px 20px;
+            background: white;
+            border: 1px solid transparent;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            color: var(--ink);
+            transition: border-color 0.2s;
+            outline: none;
+            resize: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-back-top {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-back-top:hover {
+            color: var(--accent);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                padding: 24px 28px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left {
+                padding: 60px 28px 40px;
+            }
+
+            .hero-right {
+                display: none;
+            }
+
+            section {
+                padding: 80px 28px;
+            }
+
+            #about,
+            #contact {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            footer {
+                padding: 28px;
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">B.Portfolio</a>
+        <ul class="nav-links">
+            <li><a href="#about">Haqida</a></li>
+            <li><a href="#projects">Loyihalar</a></li>
+            <li><a href="#contact">Bog'lanish</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-tag">Frontend Dasturchi</div>
+            <h1>Bahrom<br><em>Qodirov</em></h1>
+            <p class="hero-desc">
+                Zamonaviy va foydalanuvchiga qulay raqamli mahsulotlar yarataman.
+                Dizayn va kod orasidagi ko'priklarni qurishga ixtisoslashganman.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn-primary">Loyihalarni Ko'rish</a>
+                <a href="#contact" class="btn-ghost">Bog'lanish <span>→</span></a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-img-wrap">
+                <div class="hero-photo-placeholder">
+                    <div class="avatar-icon">👤</div>
+                    <p>Sizning rasmingiz bu yerda</p>
+                </div>
+            </div>
+            <div class="hero-stat-bar">
+                <div class="stat">
+                    <span class="stat-num">5+</span>
+                    <span class="stat-label">Yil Tajriba</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">60</span>
+                    <span class="stat-label">Loyiha</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">54</span>
+                    <span class="stat-label">Mijoz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-text reveal">
+            <div class="section-label">Haqida</div>
+            <h2>Men kimman</h2>
+            <p>
+                Toshkent viloyatida yashovchi frontend dasturchi.
+                Murakkab muammolarni sodda va chiroyli yechimlar orqali hal etaman.
+            </p>
+            <p>
+                Foydalanuvchi tajribasini markazga qo'yib, har bir piksel va
+                animatsiyaga alohida e'tibor beraman. Dizayn nafaqat ko'rinish,
+                balki his-tuyg'u ham ekanligiga ishonaman.
+            </p>
+        </div>
+        <div class="skills-grid reveal">
+            <div class="skill-item">
+                <div class="skill-name">Figma / Sketch</div>
+                <div class="skill-level">Expert</div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">React / Next.js</div>
+                <div class="skill-level">Advanced</div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">HTML / CSS / JS</div>
+                <div class="skill-level">Expert</div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Motion Design</div>
+                <div class="skill-level">Intermediate</div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Branding</div>
+                <div class="skill-level">Advanced</div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Node.js</div>
+                <div class="skill-level">Intermediate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="projects-header reveal">
+            <div>
+                <div class="section-label">Ishlar</div>
+                <h2>Tanlangan loyihalar</h2>
+            </div>
+            <a href="#" class="btn-ghost">Barchasini ko'rish <span>→</span></a>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card p1">
+                <div class="project-img">🛒</div>
+                <div class="project-body">
+                    <div class="project-tag">E-commerce · UX/UI</div>
+                    <div class="project-title">Market Platformasi</div>
+                    <p class="project-desc">Mahalliy hunarmandlar uchun onlayn bozor platformasi. To'liq dizayn tizimi
+                        va frontend ishlab chiqilgan.</p>
+                    <a href="#" class="project-link">Loyihani Ko'rish <span>→</span></a>
+                </div>
+            </div>
+            <div class="project-card p2">
+                <div class="project-img">📱</div>
+                <div class="project-body">
+                    <div class="project-tag">Mobile App · Design</div>
+                    <div class="project-title">Fintech Ilovasi</div>
+                    <p class="project-desc">Oddiy va intuitiv moliyaviy boshqaruv dasturi. 50,000+ foydalanuvchi
+                        tomonidan ishlatilmoqda.</p>
+                    <a href="#" class="project-link">Loyihani Ko'rish <span>→</span></a>
+                </div>
+            </div>
+            <div class="project-card p3">
+                <div class="project-img">🎨</div>
+                <div class="project-body">
+                    <div class="project-tag">Branding · Identity</div>
+                    <div class="project-title">Brand Identifikatsiya</div>
+                    <p class="project-desc">Startup uchun to'liq brendlash paketi: logotip, rang palitri, tipografiya va
+                        brandbook.</p>
+                    <a href="#" class="project-link">Loyihani Ko'rish <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-left reveal">
+            <div class="section-label">Aloqa</div>
+            <h2>Birgalikda<br>ishlaylik</h2>
+            <p>Yangi loyiha, hamkorlik yoki oddiy suhbat uchun murojaat qiling.</p>
+            <div class="contact-links">
+                <a href="mailto:asilbek@email.com" class="contact-link">
+                    <div class="contact-link-icon">✉️</div>
+                    <div class="contact-link-text">
+                        <span class="contact-link-label">Email</span>
+                        bahrom26201@email.com
+                    </div>
+                </a>
+                <a href="tel:+998901234567" class="contact-link">
+                    <div class="contact-link-icon">📞</div>
+                    <div class="contact-link-text">
+                        <span class="contact-link-label">Telefon</span>
+                        +998 97 689 12 14
+                    </div>
+                </a>
+                <a href="#" class="contact-link">
+                    <div class="contact-link-icon">💼</div>
+                    <div class="contact-link-text">
+                        <span class="contact-link-label">LinkedIn</span>
+                        linkedin.com/in/bahrom
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="contact-form reveal">
+            <div class="form-group">
+                <label class="form-label">Ismingiz</label>
+                <input type="text" class="form-input" placeholder="Ismingiz" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="Email" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Xabar</label>
+                <textarea class="form-textarea" placeholder="Loyiha haqida gapirib bering..."></textarea>
+            </div>
+            <button class="btn-primary" style="align-self:flex-start; border:none;">Xabar Yuborish →</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <span class="footer-copy">© 2026 Qodirov Bahrom. Barcha huquqlar himoyalangan.</span>
+        <span class="footer-logo">B.Portfolio</span>
+        <a href="#" class="footer-back-top">Yuqoriga ↑</a>
+    </footer>
+
+    <script>
+        // CURSOR
+        const cur = document.getElementById('cursor');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        function animCursor() {
+            cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animCursor);
+        }
+        animCursor();
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.opacity = '0'; });
+            el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.6'; });
+        });
+
+        // NAV SCROLL
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // SCROLL REVEAL
+        const reveals = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        reveals.forEach(r => obs.observe(r));
+    </script>
+</body>
+
+</html>
